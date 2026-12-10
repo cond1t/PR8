@@ -1,0 +1,538 @@
+/* ==========================================================
+   css.css - Portfolio Odiex (versi profesional)
+   Tema: indigo gelap + aksen amber & ungu
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap");
+
+/* 1. VARIABEL: ganti warna cukup di sini */
+:root {
+    --latar: #0e0e2e;
+    --kartu: #1a1a4a;
+    --garis: #34347a;
+    --teks: #eeeeff;
+    --redup: #a9a9d6;
+    --aksen: #ffc247;
+    --ungu: #7c6cff;
+    --header-bg: rgba(14, 14, 46, 0.75);
+    --titik: rgba(255, 255, 255, 0.07);
+    --font-judul: "Bricolage Grotesque", "Segoe UI", sans-serif;
+    --font-isi: "DM Sans", "Segoe UI", sans-serif;
+}
+
+/* 2. DASAR */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-isi);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--teks);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Latar berlapis: cahaya ungu, cahaya amber, lalu pola titik-titik */
+    background:
+        radial-gradient(circle at 8% 0%, rgba(124, 108, 255, 0.35), transparent 42%),
+        radial-gradient(circle at 95% 35%, rgba(255, 194, 71, 0.12), transparent 38%),
+        radial-gradient(var(--titik) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--latar);
+    background-attachment: fixed;
+}
+
+/* 3. HEADER & MENU */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 8%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--garis);
+}
+
+header h1 {
+    font-family: var(--font-judul);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+header h1::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--aksen), var(--ungu));
+    transform: rotate(45deg);
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+nav a {
+    color: var(--redup);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+}
+
+nav a:hover { color: var(--teks); background: rgba(255, 255, 255, 0.07); }
+nav a.aktif { color: var(--aksen); background: rgba(255, 194, 71, 0.14); }
+
+/* 4. KONTEN & PERGANTIAN HALAMAN */
+main {
+    flex: 1;
+    width: min(100%, 1000px);
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+}
+
+.halaman { display: none; gap: 1.5rem; }
+.halaman.aktif { display: grid; animation: muncul 0.45s ease both; }
+
+.judul-halaman {
+    font-family: var(--font-judul);
+    font-size: 2.4rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.judul-halaman::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 0.6rem;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--aksen), var(--ungu));
+}
+
+/* 5. HERO (Beranda) */
+.hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.lencana {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.35rem 1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--redup);
+    font-size: 0.9rem;
+}
+
+.lencana::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.hero h2 {
+    font-family: var(--font-judul);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+}
+
+/* Teks bergradasi */
+.nama {
+    background: linear-gradient(90deg, var(--aksen), #ff8a5c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p { color: var(--redup); max-width: 52ch; margin-bottom: 1.75rem; }
+.aksi { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+.tombol {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffc247, #ffa94d);
+    color: #12123a;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(255, 194, 71, 0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tombol:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255, 194, 71, 0.35); }
+.tombol.sekunder { background: transparent; color: var(--teks); border: 1px solid var(--garis); box-shadow: none; }
+.tombol.sekunder:hover { border-color: var(--ungu); }
+
+/* Foto hero: bingkai miring bergradasi */
+.hero-foto {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+}
+
+.hero-foto::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 34px;
+    background: linear-gradient(135deg, var(--ungu), var(--aksen));
+    transform: rotate(6deg);
+}
+
+.bingkai {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #3a3ab0, var(--kartu));
+}
+
+.chip {
+    position: absolute;
+    left: -20px;
+    bottom: -16px;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Huruf cadangan + foto (dipakai di hero & profil) */
+.inisial {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-judul);
+    font-weight: 800;
+    font-size: 4rem;
+    color: #ffc247;
+}
+
+.bingkai img, .foto-profil img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 6. KARTU */
+.kartu {
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01)),
+        var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.kartu:hover {
+    transform: translateY(-4px);
+    border-color: var(--ungu);
+    box-shadow: 0 14px 36px rgba(124, 108, 255, 0.25);
+}
+
+.kartu h2 { font-family: var(--font-judul); font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.5rem; }
+.kartu p { color: var(--redup); }
+
+/* Kartu yang bisa dibuka (<details>) */
+details.kartu summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+}
+details.kartu summary::-webkit-details-marker { display: none; }
+details.kartu summary h2 { margin-bottom: 0; }
+/* Tanda + berputar jadi x saat kartu dibuka */
+details.kartu summary::after {
+    content: "+";
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--aksen);
+    transition: transform 0.3s ease;
+}
+details.kartu[open] summary::after { transform: rotate(45deg); }
+details.kartu summary:focus-visible { outline: 2px solid var(--aksen); outline-offset: 6px; border-radius: 4px; }
+details.kartu[open] > :not(summary) { margin-top: 1.25rem; }
+
+/* ANIMASI BUKA-TUTUP KARTU */
+
+/* a. Isi kartu naik sambil memudar saat dibuka (semua browser) */
+details.kartu[open] > :not(summary) { animation: muncul 0.4s ease both; }
+
+/* b. Isi muncul satu per satu (efek berurutan) */
+details.kartu[open] .riwayat li,
+details.kartu[open] .biodata dt,
+details.kartu[open] .biodata dd { animation: muncul 0.45s ease both; }
+details.kartu[open] .riwayat li:nth-child(2), details.kartu[open] .biodata :nth-child(3), details.kartu[open] .biodata :nth-child(4) { animation-delay: 0.08s; }
+details.kartu[open] .riwayat li:nth-child(3), details.kartu[open] .biodata :nth-child(5), details.kartu[open] .biodata :nth-child(6) { animation-delay: 0.16s; }
+details.kartu[open] .riwayat li:nth-child(4), details.kartu[open] .biodata :nth-child(7), details.kartu[open] .biodata :nth-child(8) { animation-delay: 0.24s; }
+details.kartu[open] .biodata :nth-child(9), details.kartu[open] .biodata :nth-child(10) { animation-delay: 0.32s; }
+
+/* c. Tinggi kartu membuka & menutup dengan halus.
+      Fitur baru, jalan di Chrome/Edge terbaru; browser lain tetap dapat animasi a & b. */
+details.kartu { interpolate-size: allow-keywords; }
+details.kartu::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.4s ease, content-visibility 0.4s allow-discrete;
+}
+details.kartu[open]::details-content { height: auto; }
+
+/* 7. TENTANG SAYA */
+.profil { display: flex; align-items: center; gap: 1.5rem; }
+
+.foto-profil {
+    position: relative;
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--aksen);
+    background: linear-gradient(135deg, #3a3ab0, var(--kartu));
+}
+.foto-profil .inisial { font-size: 2.6rem; }
+
+.nama-profil { font-family: var(--font-judul); font-weight: 800; font-size: 1.6rem; line-height: 1.2; }
+.sub-profil { color: var(--redup); }
+
+.biodata { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; }
+.biodata dt { color: var(--redup); }
+
+/* Riwayat pendidikan: garis waktu (timeline) */
+.riwayat { list-style: none; display: grid; gap: 1.25rem; }
+
+.riwayat li {
+    position: relative;
+    display: grid;
+    padding-left: 1.75rem;
+    border-left: 2px solid var(--garis);
+}
+
+.riwayat li::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--garis);
+    border: 2px solid var(--kartu);
+}
+
+/* Pendidikan terakhir disorot */
+.riwayat li:last-child::before { background: var(--aksen); box-shadow: 0 0 12px var(--aksen); }
+.riwayat span { color: var(--redup); font-size: 0.95rem; }
+
+/* 8. KEAHLIAN */
+.daftar-skill { list-style: none; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+
+.daftar-skill li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    padding: 0.3rem 1.1rem;
+    font-size: 0.95rem;
+}
+
+.daftar-skill li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--aksen); }
+
+/* 9. PROYEK */
+.grid-proyek { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+
+/* Gambar pratinjau bergaya jendela browser */
+.thumb {
+    position: relative;
+    height: 140px;
+    margin-bottom: 1.1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ungu), #3a3ab0 55%, var(--aksen));
+}
+
+.thumb::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 24px; background: rgba(0, 0, 0, 0.28); }
+
+.thumb::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff6b6b;
+    box-shadow: 12px 0 #ffd24a, 24px 0 #4ade80;
+}
+
+.thumb.kosong { background: transparent; border: 2px dashed var(--garis); }
+.thumb.kosong::before, .thumb.kosong::after { display: none; }
+
+.status {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.1rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--aksen);
+    background: rgba(255, 194, 71, 0.12);
+}
+
+/* 10. KONTAK */
+.daftar-kontak { list-style: none; display: grid; gap: 0.9rem; margin-top: 0.75rem; }
+
+.kontak-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    color: var(--teks);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.kontak-btn:hover { border-color: var(--aksen); background: rgba(255, 194, 71, 0.07); }
+.kontak-btn svg { width: 26px; height: 26px; color: var(--aksen); flex-shrink: 0; }
+.kontak-btn small { display: block; color: var(--redup); line-height: 1.3; }
+
+/* 11. FOOTER */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--redup);
+    font-size: 0.9rem;
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--ungu), var(--aksen), transparent) 1;
+}
+
+/* 12. ANIMASI & AKSESIBILITAS */
+@keyframes muncul { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+a:focus-visible, .tombol:focus-visible { outline: 2px solid var(--aksen); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* 13. RESPONSIF (HP & tablet) */
+@media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; text-align: center; }
+    .hero p { margin-inline: auto; }
+    .aksi { justify-content: center; }
+    .hero-foto { order: -1; width: min(70%, 240px); }
+}
+
+@media (max-width: 600px) {
+    header { padding: 0.9rem 5%; justify-content: center; }
+    nav { justify-content: center; }
+    .kartu { padding: 1.25rem; }
+    .profil { flex-direction: column; text-align: center; }
+    .biodata { grid-template-columns: 1fr; gap: 0; }
+    .biodata dd { margin-bottom: 0.75rem; }
+}
+
+/* Kalimat pembuka di halaman Tentang Saya */
+.pengantar { color: var(--redup); max-width: 65ch; }
+
+
+/* ==========================================================
+   TAMBAHAN: tema terang, tombol tema, form, tombol <button>
+   ========================================================== */
+
+/* Tema terang: cukup timpa variabel warna */
+html[data-tema="terang"] {
+    --latar: #f4f4ff;
+    --kartu: #ffffff;
+    --garis: #d5d5ee;
+    --teks: #1a1a3a;
+    --redup: #55557f;
+    --aksen: #c97700;
+    --ungu: #6a5af0;
+    --header-bg: rgba(244, 244, 255, 0.82);
+    --titik: rgba(30, 30, 100, 0.09);
+}
+html[data-tema="terang"] .kartu { box-shadow: 0 8px 24px rgba(40, 40, 120, 0.12); }
+
+/* Tombol ganti tema */
+.tema-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--garis);
+    background: rgba(127, 127, 170, 0.12);
+    color: var(--aksen);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.tema-btn:hover { border-color: var(--aksen); transform: rotate(15deg); }
+.tema-btn:focus-visible { outline: 2px solid var(--aksen); outline-offset: 3px; }
+.tema-btn svg { width: 20px; height: 20px; }
+.tema-btn .ikon-matahari { display: none; }
+html[data-tema="terang"] .tema-btn .ikon-bulan { display: none; }
+html[data-tema="terang"] .tema-btn .ikon-matahari { display: block; }
+
+/* <button> yang memakai gaya .tombol */
+button.tombol { border: none; cursor: pointer; font: inherit; font-weight: 500; justify-self: start; }
+
+/* Form kontak */
+.form-kontak { display: grid; gap: 1rem; margin-top: 1rem; }
+.form-kontak label { display: grid; gap: 0.35rem; color: var(--redup); font-size: 0.95rem; }
+
+.form-kontak input,
+.form-kontak textarea {
+    font: inherit;
+    color: var(--teks);
+    background: rgba(127, 127, 170, 0.1);
+    border: 1px solid var(--garis);
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-kontak textarea { min-height: 130px; resize: vertical; }
+
+.form-kontak input:focus,
+.form-kontak textarea:focus {
+    outline: none;
+    border-color: var(--aksen);
+    box-shadow: 0 0 0 3px rgba(255, 194, 71, 0.2);
+}
